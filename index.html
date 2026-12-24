@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A. Devadharshini | Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b0919;
+    color: white;
+    line-height: 1.7;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: #17112d;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: #c4a3ff;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+nav a:hover {
+    color: #e879f9;
+}
+
+/* HOME */
+
+.home {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 50px 8%;
+    flex-wrap: wrap;
+    gap: 30px;
+    background: linear-gradient(135deg,#100c24,#29134c,#160d2e);
+}
+
+.home-content {
+    max-width: 550px;
+}
+
+.home h1 {
+    font-size: 45px;
+    margin: 15px 0;
+}
+
+.home h2 {
+    color: #d8a5ff;
+    font-size: 27px;
+}
+
+.home p {
+    color: #ddd;
+    margin: 15px 0;
+}
+
+.home img {
+    width: 290px;
+    height: 370px;
+    object-fit: cover;
+    border-radius: 25px;
+    border: 5px solid #b57aff;
+    box-shadow: 0 0 30px #a855f7;
+    animation: floating 3s infinite ease-in-out;
+}
+
+@keyframes floating {
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.btn {
+    display: inline-block;
+    background: linear-gradient(90deg,#7c3aed,#d946ef);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+/* COMMON SECTION */
+
+section {
+    padding: 65px 8%;
+}
+
+.heading {
+    text-align: center;
+    color: #d8a5ff;
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.card {
+    background: #1b1533;
+    border: 1px solid #7546a8;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 15px 0;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 0 20px #9333ea;
+}
+
+/* ABOUT */
+
+#about p {
+    color: #ddd;
+    text-align: center;
+}
+
+/* EDUCATION */
+
+.education h3 {
+    color: #d8a5ff;
+    margin-bottom: 8px;
+}
+
+.education p {
+    color: #ddd;
+}
+
+/* SKILLS */
+
+.skills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.skill {
+    background: linear-gradient(135deg,#7028b5,#a855f7);
+    padding: 15px 28px;
+    border-radius: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.skill:hover {
+    transform: scale(1.12);
+    background: #e879f9;
+}
+
+/* EXPERIENCE */
+
+.experience h3 {
+    color: #d8a5ff;
+}
+
+/* CERTIFICATES */
+
+.certificate-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 25px;
+}
+
+.certificate img {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    background: white;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.certificate h3 {
+    color: #d8a5ff;
+}
+
+.certificate a {
+    color: white;
+    background: #873bd1;
+    padding: 10px 20px;
+    display: inline-block;
+    text-decoration: none;
+    border-radius: 20px;
+}
+
+/* CONTACT */
+
+.contact {
+    text-align: center;
+}
+
+.contact a {
+    color: #d8a5ff;
+}
+
+/* FOOTER */
+
+footer {
+    background: #17112d;
+    text-align: center;
+    padding: 25px;
+    color: #ccc;
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+    nav {
+        flex-direction: column;
+    }
+
+    nav a {
+        display: inline-block;
+        font-size: 13px;
+    }
+
+    .home {
+        text-align: center;
+    }
+
+    .home h1 {
+        font-size: 34px;
+    }
+
+    .home img {
+        width: 240px;
+        height: 300px;
+    }
+}
+#moving-bg {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    bottom: -20px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #d8a5ff;
+    box-shadow: 0 0 15px #d946ef;
+    animation: particleMove 12s linear infinite;
+}
+
+.particle:nth-child(1) {
+    left: 10%;
+    animation-duration: 10s;
+}
+
+.particle:nth-child(2) {
+    left: 25%;
+    animation-duration: 14s;
+    animation-delay: 2s;
+    background: #f0abfc;
+}
+
+.particle:nth-child(3) {
+    left: 45%;
+    animation-duration: 12s;
+    animation-delay: 3s;
+    background: #93c5fd;
+}
+
+.particle:nth-child(4) {
+    left: 65%;
+    animation-duration: 16s;
+    animation-delay: 1s;
+}
+
+.particle:nth-child(5) {
+    left: 85%;
+    animation-duration: 13s;
+    animation-delay: 4s;
+    background: #f9a8d4;
+}
+
+.particle:nth-child(6) {
+    left: 95%;
+    animation-duration: 11s;
+    animation-delay: 2s;
+}
+
+@keyframes particleMove {
+    0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Keep portfolio content above particles */
+
+nav, main, footer {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* HTML: Add immediately after <body> */
+
+
+
+</style>
+</head>
+
+<body>
+    <div id="moving-bg">
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+</div>
+
+<!-- NAVIGATION -->
+
+<nav>
+      <div class="logo">DEVADHARSHINI.</div>
+
+    <div>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- HOME -->
+
+<section class="home" id="home">
+
+    <div class="home-content">
+
+        <h2>Hello, I'm</h2>
+
+        <h1>A. Devadharshini</h1>
+
+        <h2>Fullstack Developer</h2>
+
+        <p>
+            I am a Computer Science student interested in
+            web development and creating attractive,
+            responsive websites.
+        </p>
+
+        <a href="#about" class="btn">Explore My Portfolio</a>
+
+    </div>
+
+    <img src="deva.jpg.jpeg" alt="Devadharshini Profile Photo">
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <h2 class="heading">ABOUT ME</h2>
+
+    <div class="card">
+
+        <p>
+            I am A. Devadharshini, pursuing B.Sc Computer
+            Science at Government Arts College (Autonomous),
+            Kumbakonam.
+
+            I have completed Python Full Stack training
+            and I am interested in Front End Development.
+
+            My goal is to improve my technical knowledge
+            and develop creative websites.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+    <h2 class="heading">MY EDUCATION</h2>
+
+    <div class="card education">
+
+        <h3>B.Sc Computer Science</h3>
+
+        <p>
+            Government Arts College (Autonomous),
+            Kumbakonam
+        </p>
+
+        <p>2024 - 2027</p>
+
+        <p>Currently Studying</p>
+
+    </div>
+
+    <div class="card education">
+
+        <h3>12th Standard</h3>
+
+        <p>RKR Government Higher Secondary School</p>
+
+        <p>Thirucherai - 2024</p>
+
+        <p>Percentage: 64.67%</p>
+
+    </div>
+
+    <div class="card education">
+
+        <h3>10th Standard</h3>
+
+        <p>RKR Government Higher Secondary School</p>
+
+        <p>Thirucherai - 2022</p>
+
+        <p>Percentage: 76.80%</p>
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+    <h2 class="heading">TECHNICAL SKILLS</h2>
+
+    <div class="skills">
+
+        <div class="skill">HTML</div>
+
+        <div class="skill">CSS</div>
+
+        <div class="skill">JavaScript</div>
+
+        <div class="skill">Python</div>
+
+        <div class="skill">SQL</div>
+
+        <div class="skill">MongoDB</div>
+
+    </div>
+
+</section>
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+
+    <h2 class="heading">TRAINING & EXPERIENCE</h2>
+
+    <div class="card experience">
+
+        <h3>Python Full Stack Training</h3>
+
+        <p>WAVESNEX TECHNOLOGY</p>
+
+        <p>20/03/2026 - 19/08/2026</p>
+
+    </div>
+
+    <div class="card experience">
+
+        <h3>IV Internship</h3>
+
+        <p>College Organization</p>
+
+    </div>
+
+    <div class="card experience">
+
+        <h3>Industrial Visit</h3>
+
+        <p>ASKAN TECHNOLOGIES Pvt. Ltd.</p>
+
+        <p>Puducherry - 16/12/2026</p>
+
+    </div>
+
+</section>
+
+<!-- CERTIFICATES -->
+
+<section id="certificates">
+    <section id="certificates">
+
+    <h2 class="heading">MY CERTIFICATES</h2>
+
+    <div class="certificate-container">
+
+        <div class="card certificate">
+
+            <h3>Python Full Stack</h3>
+
+            <p>WAVESNEX TECHNOLOGY</p>
+
+            <img src="wavesnex.jpg.jpeg" 
+                 alt="Python Full Stack Certificate">
+
+            <a href="wavesnex.jpg.jpeg"
+               target="_blank">
+                View Certificate
+            </a>
+
+        </div>
+
+        <div class="card certificate">
+
+            <h3>IV Internship Certificate</h3>
+
+            <p>ASKAN TECHNOLOGIES</p>
+
+            <img src="askon.jpg.jpeg"
+                 alt="IV Internship Certificate">
+
+            <a href="askon.jpg.jpeg"
+               target="_blan">
+                View Ccate
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <h2 class="heading">CONTACT ME</h2>
+
+    <div class="card contact">
+
+        <h3>Let's Connect!</h3>
+
+        <p>Email:</p>
+
+        <a href="mailto:d57742554@gmail.com">
+            d57742554@gmail.com
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 A. Devadharshini |
+        Fullstack Developer
+    </p>
+
+    <p>Thank You For Visiting My Portfolio</p>
+
+</footer>
+
+<script>
+
+// Welcome Animation
+
+const heading = document.querySelector(".home h2");
+
+heading.style.transition = "1s";
+
+setInterval(function() {
+
+    heading.style.color =
+        heading.style.color === "white"
+        ? "#d8a5ff"
+        : "white";
+
+}, 1000);
+
+</script>
+
+</body>
+</html>
